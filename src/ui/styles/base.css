@@ -1,0 +1,271 @@
+/* ==========================================================================
+   CHROMAVERSE — Base Styles, Reset & Accessibility Foundations
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--cv-void);
+  color: var(--cv-text-primary);
+  font-family: var(--cv-font-ui);
+  font-size: 16px;
+  line-height: var(--cv-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Visible accessible keyboard focus ring (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 2px solid var(--cv-focus-ring);
+  outline-offset: 3px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Screen-reader only helper */
+.cv-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Tabular numerals for percentages, timers & key stats */
+.cv-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Root application frame — mounts directly above Phaser's #phaser-game-container */
+.cv-app-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 72% 40%, #232833 0%, #14171d 55%, #0d0f13 100%);
+}
+
+/* Dedicated host slot where the lead developer mounts Phaser 3 */
+.cv-game-canvas-slot {
+  position: absolute;
+  inset: 0;
+  z-index: var(--cv-z-canvas);
+  overflow: hidden;
+}
+
+/* Lightweight ambient gulal mote canvas */
+.cv-particle-layer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--cv-z-particles);
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* Screen container base transition (compositor-only opacity + transform) */
+.cv-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity var(--cv-dur-base) var(--cv-ease-out),
+    transform var(--cv-dur-base) var(--cv-ease-out),
+    visibility var(--cv-dur-base) linear;
+}
+
+.cv-screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle architectural SVG grain / rangoli watermark ornament (non-text) */
+.cv-rangoli-bg {
+  position: absolute;
+  pointer-events: none;
+  color: rgba(244, 239, 230, 0.055);
+  transition: opacity var(--cv-dur-slow) var(--cv-ease-out);
+}
+
+[data-reduced-motion="true"] .cv-spin-slow,
+[data-reduced-motion="true"] .cv-breathe,
+[data-reduced-motion="true"] .cv-particle-layer {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-spin-slow,
+  .cv-breathe {
+    animation: none !important;
+  }
+}
+
+@keyframes cv-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cv-breathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes cv-bloom-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes cv-float-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+}
+
+.cv-spin-slow {
+  animation: cv-spin-slow 56s linear infinite;
+}
+
+.cv-breathe {
+  animation: cv-breathe 4.4s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar for settings / narrow viewports */
+.cv-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cv-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cv-scroll::-webkit-scrollbar-thumb {
+  background: var(--cv-border-default);
+  border-radius: var(--cv-radius-round);
+}
+
+.cv-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--cv-border-strong);
+}
+
+/* Color-blind subtle pattern overlay helper for pigment swatches */
+.cv-pattern-red {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 5px,
+    rgba(255, 255, 255, 0.14) 5px,
+    rgba(255, 255, 255, 0.14) 7px
+  );
+}
+
+.cv-pattern-blue {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+.cv-pattern-yellow {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 5px,
+    rgba(20, 23, 29, 0.16) 5px,
+    rgba(20, 23, 29, 0.16) 7px
+  );
+}
+
+.cv-pattern-purple {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 6px,
+    rgba(255, 255, 255, 0.14) 6px,
+    rgba(255, 255, 255, 0.14) 8px
+  );
+}
+
+.cv-pattern-green {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 5px,
+    rgba(20, 23, 29, 0.14) 5px,
+    rgba(20, 23, 29, 0.14) 7px
+  );
+}
+
+.cv-pattern-orange {
+  background-image: radial-gradient(rgba(20, 23, 29, 0.18) 1.6px, transparent 1.6px);
+  background-size: 7px 7px;
+}

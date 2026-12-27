@@ -1,0 +1,9 @@
+CHROMAVERSE soundtrack provenance
+
+The two MP3 files were supplied by the user and described as original Indian-inspired CHROMAVERSE music generated with ChatGPT. They are included unchanged. No external music was fetched.
+
+The supplied files do not establish a separate redistribution license. Confirm the rights holder's permission before public distribution. The project MIT license does not grant rights to these recordings.
+
+SHA-256
+Chromaverse-Gameplay.mp3  768b1fe12c8648f4c155d53cfe6d080237ccb6f17a7246dfcd2e779f4dab777d
+Chromaverse-Victory.mp3  d58261044bb7d9cb3edd0de4afc02ac24730c2535fee57c9f20dbb26942ae2f2

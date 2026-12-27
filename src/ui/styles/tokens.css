@@ -1,0 +1,167 @@
+/* ==========================================================================
+   CHROMAVERSE — The Lost Colours
+   Design Tokens (Single Source of Truth)
+   Portable CSS Custom Properties — Drop straight into any Phaser 3 web build
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Grayscale & Charcoal Foundation ("The Grey" — 60%+ dominant canvas)
+     ------------------------------------------------------------------------ */
+  --cv-void: #0d0f13;
+  --cv-charcoal: #14171d;
+  --cv-surface: #1b1f27;
+  --cv-surface-elevated: #232833;
+  --cv-surface-glass: rgba(20, 23, 29, 0.80);
+  --cv-surface-glass-strong: rgba(16, 19, 24, 0.90);
+
+  /* Hairline dividers & structural borders */
+  --cv-border-subtle: rgba(242, 238, 230, 0.10);
+  --cv-border-default: rgba(242, 238, 230, 0.16);
+  --cv-border-strong: rgba(242, 238, 230, 0.28);
+
+  /* Accessible ink hierarchy on dark charcoal */
+  --cv-text-primary: #f4efe6;     /* ~15.4:1 contrast vs #14171d */
+  --cv-text-secondary: #c2c6d0;   /* ~10.1:1 contrast vs #14171d */
+  --cv-text-muted: #9399a8;       /* ~5.8:1 contrast vs #14171d  */
+  --cv-text-inverse: #14171d;
+
+  /* ------------------------------------------------------------------------
+     2. Holi Pigment Palette (Semantic Gameplay Accents — paired with icons)
+     ------------------------------------------------------------------------ */
+  /* Primary pigments */
+  --cv-red: #e54d52;              /* Crimson Gulal — Break fragile barriers */
+  --cv-red-soft: rgba(229, 77, 82, 0.18);
+  --cv-red-glow: rgba(229, 77, 82, 0.42);
+  --cv-red-ink: #ff9c9f;
+
+  --cv-blue: #468ef7;             /* Indigo Jal — Activate water mechanisms */
+  --cv-blue-soft: rgba(70, 142, 247, 0.18);
+  --cv-blue-glow: rgba(70, 142, 247, 0.42);
+  --cv-blue-ink: #9cc5ff;
+
+  --cv-yellow: #f5bc38;           /* Marigold Surya — Reveal hidden switches */
+  --cv-yellow-soft: rgba(245, 188, 56, 0.18);
+  --cv-yellow-glow: rgba(245, 188, 56, 0.42);
+  --cv-yellow-ink: #ffde85;
+
+  /* Fused secondary pigments */
+  --cv-purple: #9d72f5;           /* Jamuni (Red + Blue) — Hidden platforms */
+  --cv-purple-soft: rgba(157, 114, 245, 0.19);
+  --cv-purple-glow: rgba(157, 114, 245, 0.44);
+  --cv-purple-ink: #d1bcff;
+
+  --cv-green: #31bd7e;            /* Neem Vana (Blue + Yellow) — Vine bridges */
+  --cv-green-soft: rgba(49, 189, 126, 0.18);
+  --cv-green-glow: rgba(49, 189, 126, 0.42);
+  --cv-green-ink: #8ce8bc;
+
+  --cv-orange: #f48334;           /* Kesar Agni (Red + Yellow) — Energy turbines */
+  --cv-orange-soft: rgba(244, 131, 52, 0.18);
+  --cv-orange-glow: rgba(244, 131, 52, 0.42);
+  --cv-orange-ink: #ffc08f;
+
+  /* Sacred brass/gold neutral accent for festival ornamentation */
+  --cv-brass: #d4b072;
+  --cv-brass-subtle: rgba(212, 176, 114, 0.28);
+
+  /* Focus ring for keyboard accessibility (WCAG AA visible) */
+  --cv-focus-ring: #f5bc38;
+
+  /* ------------------------------------------------------------------------
+     3. Typography System (2+1 Rule: Display Serif + UI Sans + Tabular Mono)
+     ------------------------------------------------------------------------ */
+  --cv-font-display: 'Fraunces', 'Georgia', 'Times New Roman', serif;
+  --cv-font-ui: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cv-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --cv-text-xs: 0.75rem;          /* 12px */
+  --cv-text-sm: 0.875rem;         /* 14px */
+  --cv-text-base: 1rem;           /* 16px */
+  --cv-text-lg: 1.1875rem;        /* 19px */
+  --cv-text-xl: 1.5rem;           /* 24px */
+  --cv-text-2xl: 2.125rem;        /* 34px */
+  --cv-text-hero: clamp(2.75rem, 5.2vw, 4.75rem);
+
+  --cv-leading-tight: 1.12;
+  --cv-leading-normal: 1.52;
+  --cv-tracking-display: -0.02em;
+  --cv-tracking-label: 0.04em;
+
+  /* ------------------------------------------------------------------------
+     4. Spatial Scale, Radii & Elevation (Single-level depth discipline)
+     ------------------------------------------------------------------------ */
+  --cv-space-1: 0.25rem;          /* 4px  */
+  --cv-space-2: 0.5rem;           /* 8px  */
+  --cv-space-3: 0.75rem;          /* 12px */
+  --cv-space-4: 1rem;             /* 16px */
+  --cv-space-5: 1.25rem;          /* 20px */
+  --cv-space-6: 1.5rem;           /* 24px */
+  --cv-space-8: 2rem;             /* 32px */
+  --cv-space-10: 2.5rem;          /* 40px */
+  --cv-space-12: 3rem;            /* 48px */
+
+  --cv-radius-xs: 4px;
+  --cv-radius-sm: 8px;
+  --cv-radius-md: 12px;
+  --cv-radius-lg: 18px;
+  --cv-radius-round: 9999px;
+
+  --cv-shadow-panel: 0 20px 56px rgba(0, 0, 0, 0.48);
+  --cv-shadow-hud: 0 8px 24px rgba(0, 0, 0, 0.34);
+
+  /* ------------------------------------------------------------------------
+     5. Motion Budgets (Compositor-only: transform & opacity)
+     ------------------------------------------------------------------------ */
+  --cv-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --cv-ease-gentle: cubic-bezier(0.32, 0.02, 0.22, 1);
+  --cv-dur-fast: 140ms;
+  --cv-dur-base: 220ms;
+  --cv-dur-slow: 420ms;
+
+  /* ------------------------------------------------------------------------
+     6. Safe Layering (Phaser canvas sits at z-index: 0)
+     ------------------------------------------------------------------------ */
+  --cv-z-canvas: 0;
+  --cv-z-particles: 10;
+  --cv-z-hud: 20;
+  --cv-z-overlay: 40;
+  --cv-z-modal: 50;
+  --cv-z-switcher: 60;
+  --cv-z-loading: 80;
+}
+
+/* --------------------------------------------------------------------------
+   High-Contrast Accessibility Mode (toggled via Settings or data-attribute)
+   -------------------------------------------------------------------------- */
+[data-high-contrast="true"] {
+  --cv-charcoal: #0b0d10;
+  --cv-surface: #12151b;
+  --cv-surface-elevated: #191d26;
+  --cv-surface-glass: rgba(11, 13, 16, 0.94);
+  --cv-surface-glass-strong: rgba(8, 10, 12, 0.98);
+  --cv-border-subtle: rgba(255, 255, 255, 0.32);
+  --cv-border-default: rgba(255, 255, 255, 0.52);
+  --cv-border-strong: rgba(255, 255, 255, 0.85);
+  --cv-text-primary: #ffffff;
+  --cv-text-secondary: #e8ecf2;
+  --cv-text-muted: #c8d0de;
+  --cv-focus-ring: #ffde59;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion Mode (Settings toggle + OS prefers-reduced-motion)
+   -------------------------------------------------------------------------- */
+[data-reduced-motion="true"] {
+  --cv-dur-fast: 0ms;
+  --cv-dur-base: 0ms;
+  --cv-dur-slow: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cv-dur-fast: 0ms;
+    --cv-dur-base: 0ms;
+    --cv-dur-slow: 0ms;
+  }
+}

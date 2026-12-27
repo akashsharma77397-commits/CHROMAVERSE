@@ -1,0 +1,519 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>CHROMAVERSE — The Lost Colours</title></head><body><div id="chromaverse-app" class="cv-app-root" data-high-contrast="false" data-reduced-motion="false" data-cb-patterns="true">
+      <!-- =================================================================
+           PHASER 3 MOUNT SLOT (z-index: 0)
+           Lead developer mounts `new Phaser.Game({ parent: 'phaser-game-container' })` here.
+           The SVG architectural stage inside is a lightweight preview backdrop only.
+           ================================================================= -->
+      <div id="game" class="cv-game-canvas-slot"></div>
+
+      <!-- Lightweight Ambient Gulal Particles Canvas -->
+      <canvas id="cv-particle-canvas" class="cv-particle-layer" aria-hidden="true"></canvas>
+
+      <!-- Live Announcement Region for Screen Readers -->
+      <div id="cv-sr-live" class="cv-sr-only" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- Discreet Toast Notification -->
+      <div id="cv-toast" class="cv-toast" role="status" aria-live="polite"></div>
+
+      <!-- =================================================================
+           SCREEN 1: LOADING SCREEN
+           ================================================================= -->
+      
+
+      <!-- =================================================================
+           SCREEN 2: MAIN MENU
+           ================================================================= -->
+      <section id="screen-menu" class="cv-screen cv-screen-menu" aria-label="Main menu">
+        <img
+          src="./src/assets/images/village-vector.svg"
+          alt="Illustrated village terraces beside a river at sunrise"
+          class="cv-art-backdrop"
+          referrerpolicy="no-referrer"
+        />
+        <div class="cv-scrim-menu" aria-hidden="true"></div>
+
+        <div class="cv-menu-layout">
+          <div class="cv-menu-hero">
+            <p class="cv-kicker">A Holi-Inspired Puzzle Platformer</p>
+            <h1 class="cv-hero-title">CHROMAVERSE</h1>
+            <p class="cv-hero-subtitle">The Lost Colours</p>
+            <p class="cv-hero-desc">
+              The Grey has silenced the Festival of Colours. Guide Rang across four
+              forgotten regions, blend stolen pigments, and restore World Harmony.
+            </p>
+
+            <nav class="cv-menu-actions" aria-label="Primary menu actions">
+              <button type="button" class="cv-menu-item is-primary" data-action="start-game">
+                <span>Play</span>
+                <span class="cv-menu-item-meta">Chapter 1</span>
+              </button>
+              <button type="button" class="cv-menu-item" id="btn-menu-continue" data-action="continue-game" disabled>
+                <span>Continue</span>
+                <span class="cv-menu-item-meta cv-tabular" id="menu-continue-meta">No save yet</span>
+              </button>
+              <button type="button" class="cv-menu-item" id="btn-chapters">
+                <span>Chapter Selector</span>
+                <span class="cv-menu-item-meta">Choose chapter</span>
+              </button>
+              <button type="button" class="cv-menu-item" data-action="open-settings">
+                <span>Settings &amp; Controls</span>
+                <span class="cv-menu-item-meta">Audio &amp; keys</span>
+              </button>
+            </nav>
+          </div>
+
+          <footer class="cv-menu-footer">
+            <div class="cv-meta-line">
+              <span>4 Chapters</span>
+              <span class="cv-meta-sep" aria-hidden="true">·</span>
+              <span>6 Colours</span>
+              <span class="cv-meta-sep" aria-hidden="true">·</span>
+              <span>Keyboard &amp; Mouse Ready</span>
+              <span class="cv-meta-sep" aria-hidden="true">·</span>
+              <span>Saved Locally</span>
+            </div>
+          </footer>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 3: GAMEPLAY HUD
+           ================================================================= -->
+      <section id="screen-hud" class="cv-screen cv-screen-hud" aria-label="Gameplay HUD">
+        <!-- Top Row: Chapter + Objective (Left) | World Harmony + Pause (Right) -->
+        <div class="cv-hud-top">
+          <div class="cv-hud-surface cv-hud-chapter-box cv-hud-interactive">
+            <div class="cv-hud-chapter-label">
+              <span id="hud-chapter-number">Chapter 1</span>
+              <span class="cv-meta-sep" aria-hidden="true">·</span>
+              <span id="hud-chapter-name">The Silent Village</span>
+                <span id="hud-mechanisms" class="cv-mechanism-count" aria-live="polite">Mechanisms 0 / 0</span>
+            </div>
+            <div id="hud-tutorial" class="cv-tutorial" hidden></div>
+              <div class="cv-hud-objective">
+              <span id="hud-objective-icon"></span>
+              <span id="hud-objective-text">Break the cracked archway seal and restore the Village Well</span>
+            </div>
+          </div>
+
+          <div class="cv-hud-surface cv-hud-harmony-cluster cv-hud-interactive">
+            <div class="cv-hud-harmony-meta">
+              <span class="cv-hud-harmony-title">World Harmony</span>
+              <span class="cv-hud-harmony-sub cv-tabular" id="hud-unlocked-summary">0 of 6 colours</span>
+            </div>
+
+            <div class="cv-harmony-ring" aria-label="World Harmony percentage">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <circle class="cv-harmony-ring-track" cx="32" cy="32" r="26" />
+                <circle
+                  id="hud-harmony-arc"
+                  class="cv-harmony-ring-fill"
+                  cx="32"
+                  cy="32"
+                  r="26"
+                  stroke="#9d72f5"
+                  stroke-dasharray="163.36"
+                  stroke-dashoffset="163.36"
+                />
+              </svg>
+              <span id="hud-harmony-percent" class="cv-harmony-ring-value">0%</span>
+            </div>
+
+            <div class="cv-hud-actions"><button type="button" class="cv-btn cv-btn-secondary" data-action="open-fusion" title="Colour Fusion (F)">Fusion</button>
+              <button
+                type="button"
+                id="btn-hud-mute"
+                class="cv-btn-icon"
+                aria-label="Toggle sound"
+                title="Toggle sound"
+              ></button>
+              <button
+                type="button"
+                id="btn-hud-pause"
+                class="cv-btn-icon"
+                aria-label="Pause game (Escape)"
+                title="Pause (Escape)"
+                data-action="open-pause"
+              ></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Current Colour (Left) | Unlocked Palette Dock (Center) | Keyboard Hints (Right) -->
+        <div class="cv-hud-bottom">
+          <div class="cv-hud-surface cv-hud-current-colour cv-hud-interactive" id="hud-current-colour-card">
+            <div id="hud-active-swatch" class="cv-swatch cv-swatch--lg is-locked"></div>
+            <div class="cv-hud-colour-info">
+              <span class="cv-hud-colour-kicker">Active Colour</span>
+              <span id="hud-active-name" class="cv-hud-colour-name">No colour active</span>
+              <span id="hud-active-ability" class="cv-hud-colour-ability">Collect a pigment in the world</span>
+            </div>
+          </div>
+
+          <div
+            class="cv-hud-surface cv-hud-palette-dock cv-hud-interactive"
+            id="hud-palette-dock"
+            role="radiogroup"
+            aria-label="Unlocked colours"
+          ></div>
+
+          <div class="cv-hud-surface cv-hud-hints cv-hud-interactive" id="hud-keyboard-hints" aria-label="Keyboard hints">
+            <div class="cv-hud-hint-row">
+              <span class="cv-hud-hint-item"><kbd class="cv-keycap">A</kbd><kbd class="cv-keycap">D</kbd> Move</span>
+              <span class="cv-hud-hint-item"><kbd class="cv-keycap">Space</kbd> Jump</span>
+              <span class="cv-hud-hint-item"><kbd class="cv-keycap">E</kbd> Interact</span>
+            </div>
+            <div class="cv-hud-hint-row">
+              <span class="cv-hud-hint-item"><kbd class="cv-keycap">1–6</kbd> Switch</span>
+              <span class="cv-hud-hint-item"><kbd class="cv-keycap">F</kbd> Fuse</span>
+              <span class="cv-hud-hint-item"><kbd class="cv-keycap">Esc</kbd> Pause</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 4: INTERACTIVE COLOUR FUSION MENU
+           ================================================================= -->
+      <section id="screen-fusion" class="cv-screen cv-modal-screen" role="dialog" aria-modal="true" aria-labelledby="fusion-title">
+        <div class="cv-panel cv-fusion-panel cv-scroll">
+          <div class="cv-modal-header">
+            <div>
+              <h2 id="fusion-title" class="cv-modal-title">Colour Fusion</h2>
+              <p class="cv-modal-subtitle">
+                Blend two primary pigments to unlock secondary powers and reshape the world.
+              </p>
+            </div>
+            <button type="button" class="cv-btn-icon" data-action="close-modal" aria-label="Close Colour Fusion"></button>
+          </div>
+
+          <div class="cv-fusion-stage">
+            <div class="cv-fusion-picker">
+              <span class="cv-fusion-picker-label">First Pigment</span>
+              <div id="fusion-list-a" class="cv-fusion-primary-list" role="radiogroup" aria-label="First pigment"></div>
+            </div>
+
+            <div class="cv-fusion-operator" aria-hidden="true">+</div>
+
+            <div class="cv-fusion-vessel">
+              <div class="cv-vessel-orb">
+                <span id="fusion-mandala-ring"></span>
+                <div id="fusion-bloom" class="cv-vessel-bloom"></div>
+                <div id="fusion-result-swatch" class="cv-swatch cv-swatch--lg"></div>
+              </div>
+              <h3 id="fusion-result-name" class="cv-fusion-result-name">Purple</h3>
+              <p id="fusion-result-formula" class="cv-fusion-result-formula">Red + Blue</p>
+              <p id="fusion-result-desc" class="cv-fusion-result-desc">
+                Materializes spectral sandstone ledges across wide courtyards and chasms.
+              </p>
+              <button type="button" id="btn-fuse-confirm" class="cv-btn cv-btn-primary">
+                Fuse &amp; Equip
+              </button>
+            </div>
+
+            <div class="cv-fusion-operator" aria-hidden="true">=</div>
+
+            <div class="cv-fusion-picker">
+              <span class="cv-fusion-picker-label">Second Pigment</span>
+              <div id="fusion-list-b" class="cv-fusion-primary-list" role="radiogroup" aria-label="Second pigment"></div>
+            </div>
+          </div>
+
+          <div id="fusion-codex" class="cv-codex-grid" aria-label="Fusion formula reference"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 5: PAUSE MENU
+           ================================================================= -->
+      <section id="screen-pause" class="cv-screen cv-modal-screen" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+        <div class="cv-panel cv-pause-panel">
+          <p class="cv-kicker" style="margin-bottom: 0.4rem;">Game Paused</p>
+          <h2 id="pause-title" class="cv-modal-title">The Silent Village</h2>
+
+          <div class="cv-pause-stats">
+            <div class="cv-stat-pair">
+              <span class="cv-stat-num" id="pause-harmony-val">0%</span>
+              <span class="cv-stat-lbl">World Harmony</span>
+            </div>
+            <div class="cv-stat-pair">
+              <span class="cv-stat-num" id="pause-colours-val">0 / 6</span>
+              <span class="cv-stat-lbl">Colours</span>
+            </div>
+            <div class="cv-stat-pair">
+              <span class="cv-stat-num" id="pause-chapter-val">1 / 4</span>
+              <span class="cv-stat-lbl">Chapter</span>
+            </div>
+          </div>
+
+          <div class="cv-pause-actions">
+            <button type="button" class="cv-btn cv-btn-primary" data-action="resume-game">
+              Resume
+            </button>
+            <button type="button" class="cv-btn cv-btn-secondary" data-action="open-fusion">
+              Colour Fusion
+            </button>
+            <button type="button" class="cv-btn cv-btn-secondary" data-action="open-settings">
+              Settings &amp; Controls
+            </button>
+            <button type="button" class="cv-btn cv-btn-secondary" data-action="restart-chapter">
+              Restart Chapter
+            </button>
+            <button type="button" class="cv-btn cv-btn-ghost" data-action="go-menu">
+              Main Menu
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 6: SETTINGS & CONTROLS
+           ================================================================= -->
+      <section id="screen-settings" class="cv-screen cv-modal-screen" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="cv-panel cv-settings-panel">
+          <div class="cv-modal-header" style="margin-bottom: 1.25rem;">
+            <div>
+              <h2 id="settings-title" class="cv-modal-title">Settings &amp; Controls</h2>
+              <p class="cv-modal-subtitle">
+                Tune audio, visual comfort, accessibility cues, and keyboard bindings. Changes save locally.
+              </p>
+            </div>
+            <button type="button" class="cv-btn-icon" data-action="close-modal" aria-label="Close Settings"></button>
+          </div>
+
+          <div class="cv-settings-body cv-scroll">
+            <div class="cv-settings-grid">
+              <!-- Column 1: Audio & Accessibility -->
+              <div>
+                <h3 class="cv-settings-section-title">Audio &amp; Display</h3>
+
+                <div class="cv-setting-row">
+                  <div class="cv-setting-info">
+                    <label for="opt-master-vol" class="cv-setting-label">Master Volume</label>
+                    <span class="cv-setting-desc">Overall game and UI level</span>
+                  </div>
+                  <div class="cv-range-wrap">
+                    <input type="range" id="opt-master-vol" class="cv-range" min="0" max="100" step="1" />
+                    <span id="val-master-vol" class="cv-range-val">75%</span>
+                  </div>
+                </div>
+
+                <div class="cv-setting-row">
+                  <div class="cv-setting-info">
+                    <label for="opt-music-vol" class="cv-setting-label">Music Volume</label>
+                    <span class="cv-setting-desc">Gameplay and victory soundtrack</span>
+                  </div>
+                  <div class="cv-range-wrap">
+                    <input type="range" id="opt-music-vol" class="cv-range" min="0" max="100" step="1" />
+                    <span id="val-music-vol" class="cv-range-val">60%</span>
+                  </div>
+                </div>
+                <div class="cv-setting-row">
+                  <div class="cv-setting-info"><span class="cv-setting-label" id="lbl-music-muted">Mute Music</span></div>
+                  <button type="button" class="cv-toggle" id="opt-music-muted" role="switch" aria-checked="false" aria-labelledby="lbl-music-muted"><span class="cv-toggle-thumb"></span></button>
+                </div>
+                <div class="cv-setting-row">
+                  <div class="cv-setting-info">
+                    <label for="opt-sfx-vol" class="cv-setting-label">Effects Volume</label>
+                    <span class="cv-setting-desc">Interface chimes and colour effects</span>
+                  </div>
+                  <div class="cv-range-wrap">
+                    <input type="range" id="opt-sfx-vol" class="cv-range" min="0" max="100" step="1" />
+                    <span id="val-sfx-vol" class="cv-range-val">80%</span>
+                  </div>
+                </div>
+
+                <div class="cv-setting-row">
+                  <div class="cv-setting-info"><span class="cv-setting-label" id="lbl-sfx-muted">Mute Effects</span></div>
+                  <button type="button" class="cv-toggle" id="opt-sfx-muted" role="switch" aria-checked="false" aria-labelledby="lbl-sfx-muted"><span class="cv-toggle-thumb"></span></button>
+                </div>
+                <div class="cv-setting-row">
+                  <div class="cv-setting-info">
+                    <span class="cv-setting-label">Particle Quality</span>
+                    <span class="cv-setting-desc">Density of floating gulal dust</span>
+                  </div>
+                  <div class="cv-segmented" id="opt-quality" role="group" aria-label="Particle quality">
+                    <button type="button" data-quality="low">Low</button>
+                    <button type="button" data-quality="balanced">Balanced</button>
+                    <button type="button" data-quality="high">High</button>
+                  </div>
+                </div>
+
+                <div class="cv-setting-row">
+                  <div class="cv-setting-info">
+                    <span class="cv-setting-label" id="lbl-reduced-motion">Reduced Motion</span>
+                    <span class="cv-setting-desc">Stops ambient particles and fast transitions</span>
+                  </div>
+                  <button type="button" class="cv-toggle" id="opt-reduced-motion" role="switch" aria-checked="false" aria-labelledby="lbl-reduced-motion">
+                    <span class="cv-toggle-thumb"></span>
+                  </button>
+                </div>
+
+                <div class="cv-setting-row">
+                  <div class="cv-setting-info">
+                    <span class="cv-setting-label" id="lbl-high-contrast">High Contrast</span>
+                    <span class="cv-setting-desc">Crisper borders and brighter ink across overlays</span>
+                  </div>
+                  <button type="button" class="cv-toggle" id="opt-high-contrast" role="switch" aria-checked="false" aria-labelledby="lbl-high-contrast">
+                    <span class="cv-toggle-thumb"></span>
+                  </button>
+                </div>
+
+                <div class="cv-setting-row">
+                  <div class="cv-setting-info">
+                    <span class="cv-setting-label" id="lbl-cb-patterns">Swatch Patterns</span>
+                    <span class="cv-setting-desc">Subtle geometric hatching inside colour swatches</span>
+                  </div>
+                  <button type="button" class="cv-toggle" id="opt-cb-patterns" role="switch" aria-checked="true" aria-labelledby="lbl-cb-patterns">
+                    <span class="cv-toggle-thumb"></span>
+                  </button>
+                </div>
+
+                <div class="cv-setting-row">
+                  <div class="cv-setting-info">
+                    <span class="cv-setting-label" id="lbl-show-hints">Show Keyboard Hints</span>
+                    <span class="cv-setting-desc">Display compact key legend on Gameplay HUD</span>
+                  </div>
+                  <button type="button" class="cv-toggle" id="opt-show-hints" role="switch" aria-checked="true" aria-labelledby="lbl-show-hints">
+                    <span class="cv-toggle-thumb"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Column 2: Keyboard Controls -->
+              <div>
+                <h3 class="cv-settings-section-title">Controls</h3>
+                <p style="margin: -0.5rem 0 1rem; font-size: 0.78rem; color: var(--cv-text-muted);">
+                  Use the controls below. Switch pigments with <kbd class="cv-keycap">1</kbd>–<kbd class="cv-keycap">6</kbd>.
+                </p>
+
+                <table class="cv-controls-table" aria-label="Keyboard controls mapping">
+                  <tbody id="controls-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="cv-settings-footer">
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+              <button type="button" id="btn-reset-save" class="cv-btn cv-btn-danger">
+                Reset Saved Progress
+              </button>
+              <span id="reset-save-hint" style="font-size: 0.75rem; color: var(--cv-text-muted);"></span>
+            </div>
+            <button type="button" class="cv-btn cv-btn-primary" data-action="close-modal">
+              Done
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 7: CHAPTER COMPLETION SCREEN
+           ================================================================= -->
+      <section id="screen-chapter-complete" class="cv-screen cv-modal-screen" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+        <div class="cv-panel cv-chapter-panel">
+          <div class="cv-chapter-panel-glow" id="complete-glow" aria-hidden="true"></div>
+
+          <p class="cv-kicker" id="complete-kicker">Chapter 1 Restored</p>
+          <h2 id="complete-title" class="cv-modal-title">The Silent Village</h2>
+          <p class="cv-modal-subtitle" id="complete-story" style="margin-top: 0.45rem;"></p>
+
+          <div class="cv-chapter-ring-wrap">
+            <div class="cv-harmony-ring cv-harmony-ring--lg">
+              <svg viewBox="0 0 132 132" aria-hidden="true">
+                <circle class="cv-harmony-ring-track" cx="66" cy="66" r="56" />
+                <circle
+                  id="complete-harmony-arc"
+                  class="cv-harmony-ring-fill"
+                  cx="66"
+                  cy="66"
+                  r="56"
+                  stroke="#9d72f5"
+                  stroke-dasharray="351.86"
+                  stroke-dashoffset="263"
+                />
+              </svg>
+              <span id="complete-harmony-percent" class="cv-harmony-ring-value">25%</span>
+            </div>
+          </div>
+          <p id="complete-gain-label" style="margin: 0; font-size: 0.875rem; color: var(--cv-text-secondary);" class="cv-tabular">
+            +25% World Harmony restored
+          </p>
+
+          <div class="cv-chapter-stats">
+            <div class="cv-stat-pair">
+              <span class="cv-stat-num" id="complete-stat-colours">3</span>
+              <span class="cv-stat-lbl">Colours Awakened</span>
+            </div>
+            <div class="cv-stat-pair">
+              <span class="cv-stat-num" id="complete-stat-mechs">4</span>
+              <span class="cv-stat-lbl">Mechanisms Restored</span>
+            </div>
+            <div class="cv-stat-pair">
+              <span class="cv-stat-num" id="complete-stat-time">04:18</span>
+              <span class="cv-stat-lbl">Chapter Time</span>
+            </div>
+          </div>
+
+          <div id="complete-restored-colours" class="cv-restored-colours" aria-label="Restored colours"></div>
+
+          <div class="cv-chapter-actions">
+            <button type="button" class="cv-btn cv-btn-primary" id="btn-next-chapter" data-action="next-chapter">
+              Next Chapter
+            </button>
+            <button type="button" class="cv-btn cv-btn-secondary" data-action="restart-chapter">
+              Restart Chapter
+            </button>
+            <button type="button" class="cv-btn cv-btn-ghost" data-action="go-menu">
+              Main Menu
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           SCREEN 8: VICTORY & FESTIVAL CELEBRATION SCREEN
+           ================================================================= -->
+      <section id="screen-victory" class="cv-screen cv-screen-victory" aria-label="Victory and festival celebration">
+        <img
+          src="./src/assets/images/festival-vector.svg"
+          alt="Illustrated festival terraces, sunrise and coloured petals"
+          class="cv-art-backdrop"
+          referrerpolicy="no-referrer"
+        />
+        <div class="cv-scrim-victory" aria-hidden="true"></div>
+
+          <div id="finale-stage" aria-hidden="true"><svg class="finale-wheel finale-wheel-left" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55" fill="none" stroke="#d4ad6c" stroke-width="1" stroke-dasharray="2 4"/><path data-finale-petal="0" d="M60 56 Q34 29 60 8 Q86 29 60 56Z" transform="rotate(0 60 60)" fill="#e5383b" stroke="#f8dfad" stroke-width="1.2"/><path data-finale-petal="1" d="M60 56 Q34 29 60 8 Q86 29 60 56Z" transform="rotate(60 60 60)" fill="#2f7de1" stroke="#f8dfad" stroke-width="1.2"/><path data-finale-petal="2" d="M60 56 Q34 29 60 8 Q86 29 60 56Z" transform="rotate(120 60 60)" fill="#ffd23f" stroke="#f8dfad" stroke-width="1.2"/><path data-finale-petal="3" d="M60 56 Q34 29 60 8 Q86 29 60 56Z" transform="rotate(180 60 60)" fill="#9b5de5" stroke="#f8dfad" stroke-width="1.2"/><path data-finale-petal="4" d="M60 56 Q34 29 60 8 Q86 29 60 56Z" transform="rotate(240 60 60)" fill="#3bb273" stroke="#f8dfad" stroke-width="1.2"/><path data-finale-petal="5" d="M60 56 Q34 29 60 8 Q86 29 60 56Z" transform="rotate(300 60 60)" fill="#ff8c2b" stroke="#f8dfad" stroke-width="1.2"/><circle cx="60" cy="60" r="8" fill="#eac47e" stroke="#684d48" stroke-width="2"/></svg><svg class="finale-wheel finale-wheel-right" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="55" fill="none" stroke="#d4ad6c" stroke-width="1" stroke-dasharray="2 4"/><path data-finale-petal="0" d="M60 56 Q34 29 60 8 Q86 29 60 56Z" transform="rotate(0 60 60)" fill="#e5383b" stroke="#f8dfad" stroke-width="1.2"/><path data-finale-petal="1" d="M60 56 Q34 29 60 8 Q86 29 60 56Z" transform="rotate(60 60 60)" fill="#2f7de1" stroke="#f8dfad" stroke-width="1.2"/><path data-finale-petal="2" d="M60 56 Q34 29 60 8 Q86 29 60 56Z" transform="rotate(120 60 60)" fill="#ffd23f" stroke="#f8dfad" stroke-width="1.2"/><path data-finale-petal="3" d="M60 56 Q34 29 60 8 Q86 29 60 56Z" transform="rotate(180 60 60)" fill="#9b5de5" stroke="#f8dfad" stroke-width="1.2"/><path data-finale-petal="4" d="M60 56 Q34 29 60 8 Q86 29 60 56Z" transform="rotate(240 60 60)" fill="#3bb273" stroke="#f8dfad" stroke-width="1.2"/><path data-finale-petal="5" d="M60 56 Q34 29 60 8 Q86 29 60 56Z" transform="rotate(300 60 60)" fill="#ff8c2b" stroke="#f8dfad" stroke-width="1.2"/><circle cx="60" cy="60" r="8" fill="#eac47e" stroke="#684d48" stroke-width="2"/></svg></div>
+          <div class="cv-victory-content">
+            <div class="guardian-heading">
+              <img src="./src/assets/images/rang-guardian.svg" alt="" class="guardian-portrait" />
+              <div>
+                <p class="cv-victory-harmony" id="victory-guardian-title">Guardian of Harmony</p>
+                <h1 class="cv-victory-title">Festival of Harmony</h1>
+              </div>
+            </div>
+            <p class="cv-victory-copy" id="victory-story"></p>
+            <div class="guardian-stats" aria-label="Guardian journey statistics">
+              <div><strong id="victory-stat-chapters">0</strong><span>Chapters restored</span></div>
+              <div><strong id="victory-stat-harmony">0%</strong><span>World Harmony</span></div>
+              <div><strong id="victory-stat-colours">0</strong><span>Colours mastered</span></div>
+              <div><strong id="victory-stat-puzzles">0</strong><span>Puzzles restored</span></div>
+            </div>
+            <h2 class="guardian-section-title">Colour mastery</h2>
+            <p class="guardian-section-note">Three primary pigments and their fused abilities restore the world.</p>
+            <div id="victory-spectrum" class="cv-victory-spectrum mastery-grid" aria-label="Colour abilities"></div>
+            <div class="cv-victory-actions">
+              <button type="button" class="cv-btn cv-btn-primary" data-action="play-again">Play Again</button>
+              <button type="button" class="cv-btn cv-btn-secondary" id="btn-victory-chapters">Chapter Selection</button>
+              <button type="button" class="cv-btn cv-btn-secondary" data-action="go-menu">Main Menu</button>
+              <button type="button" class="cv-btn cv-btn-ghost" id="skip-finale" hidden>Skip celebration</button>
+            </div>
+          </div>
+      </section>
+
+      <!-- =================================================================
+           DISCREET PROTOTYPE SCREEN SWITCHER (Collapse anytime for pure screenshots)
+           ================================================================= -->
+      
+    <section id="chapter-picker" class="cv-modal-screen cv-screen" role="dialog" aria-modal="true" aria-label="Chapter selector"><div class="cv-panel cv-pause-panel"><h2>Chapter selector</h2><div id="chapter-list"></div><button id="close-chapters" class="cv-btn cv-btn-secondary">Back</button></div></section></div><script type="module" src="./src/main.js"></script></body></html>

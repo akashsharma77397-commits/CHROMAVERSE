@@ -1,0 +1,568 @@
+/* ==========================================================================
+   CHROMAVERSE — Reusable UI Components
+   Buttons, Swatches, Keycaps, Toggles, Sliders, Rings & Rangoli Motifs
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Buttons (Plain human labels, single-line, <= 140ms transition feedback)
+   -------------------------------------------------------------------------- */
+.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 0.625rem 1.375rem;
+  border-radius: var(--cv-radius-sm);
+  font-size: var(--cv-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color var(--cv-dur-fast) var(--cv-ease-out),
+    border-color var(--cv-dur-fast) var(--cv-ease-out),
+    color var(--cv-dur-fast) var(--cv-ease-out),
+    transform var(--cv-dur-fast) var(--cv-ease-out);
+}
+
+.cv-btn:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0) scale(0.99);
+}
+
+.cv-btn-primary {
+  background-color: var(--cv-text-primary);
+  color: var(--cv-text-inverse);
+  border: 1px solid var(--cv-text-primary);
+}
+
+.cv-btn-primary:hover:not(:disabled) {
+  background-color: #ffffff;
+  border-color: #ffffff;
+}
+
+.cv-btn-accent {
+  background-color: var(--btn-accent, var(--cv-orange));
+  color: #101216;
+  border: 1px solid transparent;
+}
+
+.cv-btn-accent:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.cv-btn-secondary {
+  background-color: rgba(244, 239, 230, 0.06);
+  color: var(--cv-text-primary);
+  border: 1px solid var(--cv-border-default);
+}
+
+.cv-btn-secondary:hover:not(:disabled) {
+  background-color: rgba(244, 239, 230, 0.12);
+  border-color: var(--cv-border-strong);
+}
+
+.cv-btn-ghost {
+  background-color: transparent;
+  color: var(--cv-text-secondary);
+  border: 1px solid transparent;
+  padding: 0.5rem 0.875rem;
+  min-height: 40px;
+}
+
+.cv-btn-ghost:hover:not(:disabled) {
+  color: var(--cv-text-primary);
+  background-color: rgba(244, 239, 230, 0.07);
+}
+
+.cv-btn-danger {
+  background-color: rgba(229, 77, 82, 0.14);
+  color: var(--cv-red-ink);
+  border: 1px solid rgba(229, 77, 82, 0.42);
+}
+
+.cv-btn-danger:hover:not(:disabled) {
+  background-color: rgba(229, 77, 82, 0.24);
+  border-color: rgba(229, 77, 82, 0.65);
+}
+
+.cv-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--cv-radius-sm);
+  border: 1px solid var(--cv-border-default);
+  background-color: var(--cv-surface-glass);
+  color: var(--cv-text-secondary);
+  flex-shrink: 0;
+  transition:
+    color var(--cv-dur-fast) var(--cv-ease-out),
+    border-color var(--cv-dur-fast) var(--cv-ease-out),
+    background-color var(--cv-dur-fast) var(--cv-ease-out);
+}
+
+.cv-btn-icon:hover:not(:disabled) {
+  color: var(--cv-text-primary);
+  border-color: var(--cv-border-strong);
+  background-color: var(--cv-surface-elevated);
+}
+
+.cv-btn-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Main Menu vertical editorial navigation item */
+.cv-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 340px;
+  min-height: 52px;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--cv-radius-sm);
+  border: 1px solid var(--cv-border-subtle);
+  background-color: rgba(20, 23, 29, 0.68);
+  color: var(--cv-text-secondary);
+  text-align: left;
+  font-size: var(--cv-text-base);
+  font-weight: 500;
+  transition:
+    background-color var(--cv-dur-fast) var(--cv-ease-out),
+    border-color var(--cv-dur-fast) var(--cv-ease-out),
+    color var(--cv-dur-fast) var(--cv-ease-out),
+    transform var(--cv-dur-fast) var(--cv-ease-out);
+}
+
+.cv-menu-item:hover:not(:disabled),
+.cv-menu-item:focus-visible {
+  background-color: rgba(30, 35, 44, 0.90);
+  border-color: var(--cv-border-strong);
+  color: var(--cv-text-primary);
+  transform: translate3d(4px, 0, 0);
+}
+
+.cv-menu-item.is-primary {
+  background-color: var(--cv-text-primary);
+  color: var(--cv-text-inverse);
+  border-color: var(--cv-text-primary);
+  font-weight: 600;
+}
+
+.cv-menu-item.is-primary:hover:not(:disabled),
+.cv-menu-item.is-primary:focus-visible {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #0d0f13;
+}
+
+.cv-menu-item-meta {
+  font-size: var(--cv-text-xs);
+  color: var(--cv-text-muted);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.cv-menu-item.is-primary .cv-menu-item-meta {
+  color: rgba(20, 23, 29, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   Surfaces & Single-Elevation Panels
+   -------------------------------------------------------------------------- */
+.cv-panel {
+  background-color: var(--cv-surface-glass-strong);
+  border: 1px solid var(--cv-border-default);
+  border-radius: var(--cv-radius-lg);
+  box-shadow: var(--cv-shadow-panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.cv-hud-surface {
+  background-color: var(--cv-surface-glass);
+  border: 1px solid var(--cv-border-subtle);
+  border-radius: var(--cv-radius-md);
+  box-shadow: var(--cv-shadow-hud);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Hairline horizontal divider */
+.cv-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--cv-border-subtle);
+  border: 0;
+  margin: 0;
+}
+
+/* Metadata text row (strictly unboxed, typographic middot separators) */
+.cv-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--cv-text-xs);
+  color: var(--cv-text-muted);
+}
+
+.cv-meta-sep {
+  opacity: 0.55;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Keyboard Keycap Hint Component
+   -------------------------------------------------------------------------- */
+.cv-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 0.375rem;
+  border-radius: 5px;
+  font-family: var(--cv-font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--cv-text-primary);
+  background-color: rgba(244, 239, 230, 0.08);
+  border: 1px solid var(--cv-border-default);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Pigment Swatch & Accessible Icon Slot
+   -------------------------------------------------------------------------- */
+.cv-swatch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: var(--swatch-color, var(--cv-surface-elevated));
+  color: #101318;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+  overflow: hidden;
+  transition:
+    transform var(--cv-dur-fast) var(--cv-ease-out),
+    box-shadow var(--cv-dur-fast) var(--cv-ease-out),
+    border-color var(--cv-dur-fast) var(--cv-ease-out);
+}
+
+.cv-swatch svg {
+  width: 20px;
+  height: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.cv-swatch--lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+}
+
+.cv-swatch--lg svg {
+  width: 26px;
+  height: 26px;
+}
+
+.cv-swatch--sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.cv-swatch--sm svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cv-swatch.is-light-ink {
+  color: #ffffff;
+}
+
+.cv-swatch.is-locked {
+  background-color: rgba(244, 239, 230, 0.05);
+  background-image: none;
+  color: var(--cv-text-muted);
+  border: 1px dashed var(--cv-border-default);
+}
+
+/* Pattern overlay only enabled when colour-blind pattern mode is active */
+[data-cb-patterns="false"] .cv-swatch[class*="cv-pattern-"] {
+  background-image: none;
+}
+
+/* --------------------------------------------------------------------------
+   HUD Unlocked Colour Dock Slot
+   -------------------------------------------------------------------------- */
+.cv-colour-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 68px;
+  padding: 0.45rem 0.5rem 0.4rem;
+  border-radius: var(--cv-radius-sm);
+  border: 1px solid transparent;
+  background-color: transparent;
+  transition:
+    background-color var(--cv-dur-fast) var(--cv-ease-out),
+    border-color var(--cv-dur-fast) var(--cv-ease-out),
+    transform var(--cv-dur-fast) var(--cv-ease-out);
+}
+
+.cv-colour-slot:hover:not(:disabled) {
+  background-color: rgba(244, 239, 230, 0.07);
+}
+
+.cv-colour-slot.is-selected {
+  background-color: rgba(244, 239, 230, 0.11);
+  border-color: var(--slot-color, var(--cv-border-strong));
+  transform: translate3d(0, -2px, 0);
+}
+
+.cv-colour-slot.is-selected .cv-swatch {
+  box-shadow: 0 0 0 2px var(--cv-charcoal), 0 0 0 4px var(--slot-color, var(--cv-text-primary));
+}
+
+.cv-colour-slot-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cv-text-primary);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cv-colour-slot.is-locked .cv-colour-slot-name {
+  color: var(--cv-text-muted);
+  font-weight: 500;
+}
+
+.cv-colour-slot-key {
+  font-family: var(--cv-font-mono);
+  font-size: 0.65rem;
+  color: var(--cv-text-muted);
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Circular Harmony Ring (SVG Progress Gauge)
+   -------------------------------------------------------------------------- */
+.cv-harmony-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+}
+
+.cv-harmony-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.cv-harmony-ring-track {
+  fill: none;
+  stroke: rgba(244, 239, 230, 0.13);
+  stroke-width: 4;
+}
+
+.cv-harmony-ring-fill {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--cv-dur-slow) var(--cv-ease-out);
+}
+
+.cv-harmony-ring-value {
+  position: absolute;
+  font-family: var(--cv-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--cv-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-harmony-ring--lg {
+  width: 132px;
+  height: 132px;
+}
+
+.cv-harmony-ring--lg .cv-harmony-ring-track,
+.cv-harmony-ring--lg .cv-harmony-ring-fill {
+  stroke-width: 6;
+}
+
+.cv-harmony-ring--lg .cv-harmony-ring-value {
+  font-size: 1.75rem;
+  font-family: var(--cv-font-display);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Settings Form Controls: Toggle Switch, Slider & Segmented Tabs
+   -------------------------------------------------------------------------- */
+.cv-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 46px;
+  height: 26px;
+  padding: 3px;
+  border-radius: var(--cv-radius-round);
+  background-color: var(--cv-surface-elevated);
+  border: 1px solid var(--cv-border-default);
+  flex-shrink: 0;
+  transition:
+    background-color var(--cv-dur-fast) var(--cv-ease-out),
+    border-color var(--cv-dur-fast) var(--cv-ease-out);
+}
+
+.cv-toggle-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--cv-radius-round);
+  background-color: var(--cv-text-secondary);
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform var(--cv-dur-fast) var(--cv-ease-out),
+    background-color var(--cv-dur-fast) var(--cv-ease-out);
+}
+
+.cv-toggle[aria-checked="true"] {
+  background-color: var(--cv-green);
+  border-color: var(--cv-green);
+}
+
+.cv-toggle[aria-checked="true"] .cv-toggle-thumb {
+  transform: translate3d(20px, 0, 0);
+  background-color: #0e1210;
+}
+
+.cv-range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 220px;
+}
+
+.cv-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: var(--cv-radius-round);
+  background-color: rgba(244, 239, 230, 0.16);
+  outline: none;
+}
+
+.cv-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--cv-radius-round);
+  background-color: var(--cv-text-primary);
+  border: 2px solid var(--cv-charcoal);
+  cursor: pointer;
+}
+
+.cv-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--cv-radius-round);
+  background-color: var(--cv-text-primary);
+  border: 2px solid var(--cv-charcoal);
+  cursor: pointer;
+}
+
+.cv-range-val {
+  min-width: 36px;
+  text-align: right;
+  font-family: var(--cv-font-mono);
+  font-size: var(--cv-text-xs);
+  color: var(--cv-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.cv-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--cv-radius-sm);
+  background-color: rgba(244, 239, 230, 0.06);
+  border: 1px solid var(--cv-border-subtle);
+}
+
+.cv-segmented button {
+  padding: 0.4rem 0.875rem;
+  border-radius: 6px;
+  font-size: var(--cv-text-xs);
+  font-weight: 600;
+  color: var(--cv-text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color var(--cv-dur-fast) var(--cv-ease-out),
+    color var(--cv-dur-fast) var(--cv-ease-out);
+}
+
+.cv-segmented button:hover {
+  color: var(--cv-text-primary);
+}
+
+.cv-segmented button.is-active {
+  background-color: var(--cv-text-primary);
+  color: var(--cv-text-inverse);
+}
+
+/* --------------------------------------------------------------------------
+   Discreet Prototype Toast Feedback
+   -------------------------------------------------------------------------- */
+.cv-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  z-index: 90;
+  transform: translate3d(-50%, -14px, 0);
+  opacity: 0;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  border-radius: var(--cv-radius-sm);
+  background-color: var(--cv-surface-glass-strong);
+  border: 1px solid var(--cv-border-strong);
+  color: var(--cv-text-primary);
+  font-size: var(--cv-text-sm);
+  font-weight: 500;
+  box-shadow: var(--cv-shadow-hud);
+  white-space: nowrap;
+  transition:
+    opacity var(--cv-dur-fast) var(--cv-ease-out),
+    transform var(--cv-dur-fast) var(--cv-ease-out);
+}
+
+.cv-toast.is-visible {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}

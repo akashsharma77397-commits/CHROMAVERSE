@@ -1,0 +1,13 @@
+import Phaser from 'phaser';
+import './ui/styles/tokens.css';
+import './ui/styles/base.css';
+import './ui/styles/components.css';
+import './ui/styles/screens.css';
+import './styles.css';
+import { gameConfig } from './config/gameConfig.js';
+import { installMusic } from './audio/music.js';
+import { initUI } from './uiBridge.js';
+installMusic();
+initUI();
+const game = new Phaser.Game(gameConfig);
+if (import.meta.env.DEV) window.__chromaverse = game;

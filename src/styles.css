@@ -1,0 +1,155 @@
+#game canvas { display: block; }
+#screen-hud { pointer-events: none; }
+#screen-hud .cv-hud-interactive, #screen-hud button { pointer-events: auto; }
+#chapter-picker { z-index: 55; background: rgba(13,15,19,.85); align-items: center; justify-content: center; }
+#chapter-list { display: grid; gap: .6rem; margin: 1rem 0; }
+.cv-game-canvas-slot canvas { max-width: 100%; }
+/* Reserve space outside the playable canvas for the HUD at every scale. */
+#game { inset: 72px 0 68px; }
+#screen-hud { padding: 4px 12px; }
+.cv-hud-top { height: 64px; align-items: center; }
+.cv-hud-chapter-box, .cv-hud-harmony-cluster { padding: 4px 10px; }
+.cv-hud-chapter-label { font-size: 1rem; }
+.cv-hud-objective { margin-top: 1px; font-size: .75rem; }
+.cv-hud-bottom { height: 60px; align-items: center; justify-content: center; }
+.cv-hud-current-colour, .cv-hud-hints { display: none; }
+.cv-hud-palette-dock { padding: 2px 6px; }
+.cv-hud-palette-dock .cv-colour-slot { padding: 2px 8px; }
+.cv-hud-palette-dock .cv-swatch { width: 22px; height: 22px; }
+@media (max-width: 1050px) {
+  .cv-hud-harmony-meta { display: none; }
+}
+.cv-modal-screen { padding: 12px; }
+.cv-modal-screen > .cv-panel {
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+}
+.cv-chapter-panel { padding: 20px 24px; }
+.cv-chapter-ring-wrap { margin: 10px 0; }
+.cv-chapter-panel .cv-harmony-ring--lg { width: 80px; height: 80px; }
+.cv-chapter-stats { margin: 12px 0; padding: 10px 0; }
+.cv-restored-colours { margin-bottom: 12px; gap: 8px; }
+
+.cv-story-card {
+  position: fixed;
+  z-index: 80;
+  top: max(80px, 13vh);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(440px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border: 1px solid #9c8051;
+  border-radius: 10px;
+  background: linear-gradient(115deg, rgba(25,32,42,.97), rgba(45,38,51,.95));
+  color: #f7efdf;
+  box-shadow: 0 8px 28px #1118;
+  pointer-events: none;
+  animation: story-enter 240ms ease-out;
+}
+.cv-story-card strong { font-family: var(--cv-font-display); font-size: 1.1rem; color: #f1ca83; }
+.cv-story-card p { margin: 4px 0; line-height: 1.4; font-size: .9rem; }
+.cv-story-card button {
+  pointer-events: auto;
+  border: 1px solid #817563;
+  border-radius: 5px;
+  background: #26303e;
+  color: #f4e9d5;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: .75rem;
+}
+@keyframes story-enter { from { opacity: 0; } to { opacity: 1; } }
+[data-reduced-motion="true"] .cv-story-card { animation: none; }
+@media (prefers-reduced-motion: reduce) { .cv-story-card { animation: none; } }
+
+.cv-story-card.is-opening::before {
+  content: "";
+  display: block;
+  height: 86px;
+  margin: -6px -8px 8px;
+  border-radius: 6px;
+  background: #303642 url('./assets/images/village-vector.svg') center 54% / cover;
+  transition: filter 600ms ease;
+}
+.cv-story-card.is-opening[data-stage="1"]::before { filter: grayscale(1) brightness(.75); }
+.cv-story-card.is-opening[data-stage="2"]::before { filter: saturate(.65); }
+
+/* Guardian finale */
+.cv-screen-victory {
+  justify-content: flex-start;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.cv-screen-victory .cv-victory-content {
+  flex: 0 0 auto;
+  margin: auto 0;
+  max-width: 790px;
+  padding: 22px 24px 26px;
+}
+.guardian-heading { display: flex; align-items: center; justify-content: center; gap: 16px; text-align: left; }
+.guardian-portrait { width: 68px; height: 80px; }
+.cv-screen-victory .cv-victory-title { font-size: clamp(1.9rem, 4vw, 3.1rem); }
+.cv-screen-victory .cv-victory-harmony { margin: 0 0 4px; }
+.cv-screen-victory .cv-victory-copy { margin: 12px auto 16px; font-size: .94rem; line-height: 1.45; }
+.guardian-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+.guardian-stats > div {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 8px 4px; border: 1px solid #b78d555c; border-radius: 8px;
+  background: #1c2634d9;
+}
+.guardian-stats strong { color: #f4cb82; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.guardian-stats span { color: #e1d7c7; font-size: .72rem; }
+.guardian-section-title { font: 600 1.2rem var(--cv-font-display); color: #f4d49a; margin: 0; }
+.guardian-section-note { font-size: .78rem; color: #e2d8c9; margin: 3px 0 9px; }
+.cv-screen-victory .mastery-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px; margin: 0 0 14px; text-align: left;
+}
+.mastery-card {
+  border: 1px solid #ffffff25; border-left: 3px solid var(--ink);
+  border-radius: 7px; padding: 7px 9px; background: #1b2433ed;
+}
+.mastery-card-heading { display: flex; align-items: center; gap: 6px; color: #faf3e8; }
+.mastery-card-heading .cv-swatch { width: 24px; height: 24px; flex-shrink: 0; }
+.mastery-card-heading span:last-child { margin-left: auto; font-size: .65rem; color: #e4cba5; }
+.mastery-card p { margin: 3px 0 1px; font-size: .79rem; color: #f0e8da; }
+.mastery-card small { color: #c9bdac; font-size: .68rem; }
+.cv-victory-actions { flex-wrap: wrap; }
+#skip-finale[hidden] { display: none; }
+#finale-stage { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.finale-wheel { position: absolute; width: clamp(95px, 14vw, 220px); top: 23%; opacity: .85; }
+.finale-wheel-left { left: 1.5%; }
+.finale-wheel-right { right: 1.5%; top: 47%; }
+#screen-victory.is-finale-playing .cv-art-backdrop {
+  filter: grayscale(calc(1 - var(--restoration, 0)));
+}
+.is-finale-playing [data-finale-petal]:not(.is-revealed) { opacity: .24; filter: grayscale(1); }
+.is-finale-playing [data-finale-petal] { transition: opacity .35s ease, filter .35s ease; }
+.is-finale-playing .mastery-card:not(.is-revealed) { opacity: .58; }
+.is-finale-playing .mastery-card { transition: opacity .35s ease; }
+.finale-powder {
+  position: absolute; width: 9px; height: 6px;
+  border-radius: 70% 25% 65% 35%; background: var(--ink);
+  box-shadow: 0 0 8px var(--ink);
+  animation: finale-powder 900ms cubic-bezier(.12,.7,.25,1) forwards;
+}
+@keyframes finale-powder {
+  from { opacity: .95; transform: translate(0,0) scale(.5); }
+  to { opacity: 0; transform: translate(var(--x),var(--y)) rotate(140deg) scale(1.5); }
+}
+@media (max-width: 1050px) {
+  .finale-wheel { width: 80px; opacity: .45; }
+}
+@media (max-width: 620px) {
+  .cv-screen-victory .cv-victory-content { padding: 14px 12px 20px; }
+  .guardian-stats { grid-template-columns: repeat(2, 1fr); }
+  .cv-screen-victory .mastery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .finale-wheel { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finale-powder { display: none; }
+  .is-finale-playing [data-finale-petal], .is-finale-playing .mastery-card { transition: none; }
+}
+
+.cv-screen-victory .cv-scrim-victory { background: radial-gradient(ellipse at 50% 45%, rgba(13,15,19,.78) 0%, rgba(13,15,19,.66) 48%, rgba(13,15,19,.22) 100%); }

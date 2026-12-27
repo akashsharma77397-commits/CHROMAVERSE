@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 112" role="img" aria-label="Rang, Guardian of Harmony">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#3f416d"/><stop offset="1" stop-color="#152c39"/></linearGradient></defs>
+<rect x="2" y="2" width="92" height="108" rx="20" fill="url(#bg)" stroke="#e9bb69" stroke-width="2"/>
+<circle cx="48" cy="41" r="29" fill="none" stroke="#e8bc69" stroke-width="1.5" stroke-dasharray="2 4"/>
+<path d="M17 92L29 62 43 57 62 57 75 69 81 98 16 98Z" fill="#e7d8bd" stroke="#222c40" stroke-width="3"/>
+<path d="M31 62L13 70 20 78 41 65Z" fill="#e77b4e" stroke="#673e46" stroke-width="2"/>
+<path d="M37 58L48 70 62 57 68 65 51 79 31 65Z" fill="#e7a34e"/>
+<path d="M27 90H72L75 100H24Z" fill="#4c7b86"/>
+<ellipse cx="48" cy="42" rx="17" ry="20" fill="#dca77f" stroke="#553c43" stroke-width="2"/>
+<path d="M35 39Q42 33 48 39M52 39Q59 34 65 39" fill="none" stroke="#423343" stroke-width="2"/>
+<circle cx="43" cy="42" r="2" fill="#273047"/><circle cx="59" cy="42" r="2" fill="#273047"/>
+<path d="M47 51Q53 56 59 50" fill="none" stroke="#804d49" stroke-width="2" stroke-linecap="round"/>
+<path d="M23 31Q26 13 46 13Q65 13 70 31Z" fill="#39465e" stroke="#263047" stroke-width="2"/>
+<path d="M26 24Q47 30 69 24L71 31H24Z" fill="#e49c48"/>
+<ellipse cx="48" cy="32" rx="30" ry="5" fill="#bd7843" stroke="#553c43" stroke-width="2"/>
+<path d="M48 73L54 79 48 85 42 79Z" fill="#f4c45d" stroke="#755334"/>
+<path d="M35 104H61" stroke="#e9bb69" stroke-width="2" stroke-linecap="round"/>
+</svg>
