@@ -1,5 +1,9 @@
 # CHROMAVERSE — The Lost Colours
 
+## 🎮 Play the Game
+
+[**Play CHROMAVERSE — The Lost Colours**](https://akashsharma77397-commits.github.io/CHROMAVERSE/)
+
 *Restore a world drained of colour, one fusion at a time.*
 
 CHROMAVERSE is a desktop-browser puzzle platformer built around colour as a tool. Guide Rang through four regions, collect pigments, combine primary colours and restore the mechanisms that hold back The Grey. Reach each shrine to return its region to life and bring World Harmony to 100%.
